@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-scan"
+version = "1.0.0"
+description = "Diagnostic post-quantique passif d'un domaine : X25519MLKEM768, versions de TLS, certificat, SSH, messagerie, DNSSEC."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "post-quantique.fr", email = "contact@post-quantique.fr" }]
+keywords = ["post-quantique", "post-quantum", "pqc", "ml-kem", "x25519mlkem768", "tls", "ssh", "dnssec", "scanner"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Natural Language :: French",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Topic :: System :: Networking :: Monitoring",
+]
+# Aucune dépendance Python : bibliothèque standard uniquement.
+# Outils système requis : OpenSSL >= 3.5 et dig.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+"Diagnostic en ligne" = "https://post-quantique.fr/diagnostic-post-quantique/"
+"Méthode" = "https://post-quantique.fr/barometre-post-quantique/#methode"
+
+[project.scripts]
+pq-scan = "pqscan.cli:main"
+
+[tool.setuptools]
+packages = ["pqscan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
